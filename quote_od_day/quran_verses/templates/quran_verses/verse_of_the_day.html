@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>verse of the Day - Django Injection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        header {
+            background: #4a6fa5;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .verse-container {
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .verse {
+            font-size: 28px;
+            line-height: 1.6;
+            color: #333;
+            font-weight: 500;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .author {
+            font-size: 20px;
+            color: #666;
+            font-style: italic;
+            margin-top: 20px;
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        
+        .color-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .color-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .color-red { background: #ffcccc; }
+        .color-green { background: #ccffcc; }
+        .color-blue { background: #ccccff; }
+        .color-yellow { background: #ffffcc; }
+        .color-purple { background: #ffccff; }
+        
+        .explanation {
+            background: #f8f9fa;
+            padding: 25px;
+            border-top: 1px solid #eee;
+        }
+        
+        h3 {
+            color: #2d3a4b;
+            margin-bottom: 15px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        code {
+            background: #eee;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+        }
+        
+        .django-code {
+            background: #2d3a4b;
+            color: #fff;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            font-family: monospace;
+            overflow-x: auto;
+        }
+        
+        .note {
+            background: #fff8e1;
+            padding: 15px;
+            border-left: 4px solid #ffd54f;
+            margin: 15px 0;
+        }
+        
+        @media (max-width: 600px) {
+            .verse {
+                font-size: 22px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .color-btn {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>verse of the Day</h1>
+        </header>
+        
+        <div class="verse-container">
+            <!-- This is how you would inject both static and dynamic classes in Django -->
+            <div class="verse {{ color }}">
+                "{{ verse.text }}"
+            </div>            
+            <div class="controls">
+                <button class="color-btn color-red" onclick=location.reload()>new verse</button>
+                <button class="color-btn color-red" onclick="changeColor('color-red')">Red</button>
+                <button class="color-btn color-green" onclick="changeColor('color-green')">Green</button>
+                <button class="color-btn color-blue" onclick="changeColor('color-blue')">Blue</button>
+                <button class="color-btn color-yellow" onclick="changeColor('color-yellow')">Yellow</button>
+                <button class="color-btn color-purple" onclick="changeColor('color-purple')">Purple</button>
+            </div>
+        </div>
+        
+    </div>
+
+    <script>
+        // Function to change the verse color
+
+        function changeColor(colorClass) {
+            const verseElement = document.querySelector('.verse');
+            
+            // Remove all color classes
+            verseElement.classList.remove('color-red', 'color-green', 'color-blue', 'color-yellow', 'color-purple');
+            
+            // Add the selected color class
+            verseElement.classList.add(colorClass);
+        }
+        
+        // Initialize with a default color if none is set
+        document.addEventListener('DOMContentLoaded', function() {
+            const verseElement = document.querySelector('.verse');
+            if (!verseElement.classList.contains('color-red') &&
+                !verseElement.classList.contains('color-green') &&
+                !verseElement.classList.contains('color-blue') &&
+                !verseElement.classList.contains('color-yellow') &&
+                !verseElement.classList.contains('color-purple')) {
+                // Add a default color if none is present
+                verseElement.classList.add('color-blue');
+            }
+        });
+    </script>
+</body>
+</html>

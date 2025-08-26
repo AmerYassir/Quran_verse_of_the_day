@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Profile</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 500px; margin: 50px auto; padding: 20px; }
+        .profile { background: #f9f9f9; padding: 20px; border-radius: 5px; }
+        .welcome { color: #4CAF50; font-size: 1.2em; }
+    </style>
+</head>
+<body>
+    <div class="profile">
+        <h2>User Profile</h2>
+        <p class="welcome">Welcome, {{ user.username }}!</p>
+        <p>Email: {{ user.email|default:"Not provided" }}</p>
+        <p>Joined: {{ user.date_joined|date:"F j, Y" }}</p>
+        
+        <br>
+        <a href="{% url 'logout' %}">Logout</a> | 
+        <a href="{% url 'random_quote' %}">Get a Random Quote</a>
+    </div>
+</body>
+</html>
