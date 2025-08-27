@@ -25,13 +25,16 @@
                     <div class="arabic-verse">
                         {{ verse_text_arabic }}
                     </div>
-                    
-                    {% if translation %}
+                    <button id="translate-btn" class="btn-primary">
+                        <span class="btn-icon">📚</span>
+                        translate Verse
+                    </button>
+
                     <div class="translation-box">
                         <div class="translation-label">Translation</div>
                         <p class="translation-text">{{ translation }}</p>
                     </div>
-                    {% endif %}
+
                 </div>
 
                 <div class="verse-footer">

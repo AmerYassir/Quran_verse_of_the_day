@@ -84,12 +84,13 @@ class QuranWebLoaderBase:
         print(f"Surahs objects: {surahs_objects}")
         try:
             created_surahs = Surah.objects.bulk_create(surahs_objects)
-            return len(created_surahs)  # Return the number of created Surahs
+            surahs_ids={surah.number: surah.id for surah in created_surahs}
+            return len(created_surahs), surahs_ids # Return the number of created Surahs
         except Exception as e:
             print(f"Error saving Surahs: {e}")
             return None
         
-    def _save_verses(self, parsed_verses=None):
+    def _save_verses(self, parsed_verses=None,surahs_ids=None):
         """
         Save a Quran verse to the database.
         """
@@ -99,6 +100,7 @@ class QuranWebLoaderBase:
                 ayah_number=verse['ayah_number'],
                 surah_number=verse['surah_number'],
                 text=verse['text'],
+                surah_id=surahs_ids.get(verse['surah_number'])
             ) for verse in parsed_verses
         ]
         print(f"Saving {len(verses_objects)} verses to the database...")
@@ -117,8 +119,8 @@ class QuranWebLoaderBase:
         Usage: fetch ,parse and save surahs into Surah model, and verses into QuranVerse model
         """
         parsed_surahs,parsed_verses = self._parse_quran()
-        surahs_count = self._save_surahs(parsed_surahs)  # Your fetch function
-        verses_count = self._save_verses(parsed_verses) 
+        surahs_count,surahs_ids = self._save_surahs(parsed_surahs)  # Your fetch function
+        verses_count = self._save_verses(parsed_verses,surahs_ids) 
         if not surahs_count :
             raise Exception('error while saving surahs')
         if not verses_count :

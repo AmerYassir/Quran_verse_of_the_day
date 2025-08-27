@@ -5,7 +5,16 @@ from quran_verses.services.quran_web_loader.alquran_cloud_loader import AlQuranW
 
 class Command(BaseCommand):
     help = 'Fetch verses and surahs from API and save them to database'
-      
+
+    def add_arguments(self, parser):
+        parser.add_argument(
+            '--lang',
+            type=str,
+            choices=['en', 'ar', 'fr', 'es', 'de'],
+            default='ar',
+            help='Language code for the translation (default: ar)',
+        )
+
     def handle(self, *args, **options):
         """
         Handle the command to fetch surahs from the Quran API and save them to the database.
@@ -22,8 +31,9 @@ class Command(BaseCommand):
 
         
         try:
+            lang = options['lang']
             # Fetch surahs data (implement your logic elsewhere)
-            loader = AlQuranWebLoader(baseurl=settings.QURAN_API_BASE_URL, endpoint='quran/en.asad')
+            loader = AlQuranWebLoader(baseurl=settings.QURAN_API_BASE_URL, endpoint=f'quran/{lang}.asad')
 
             saved_surahs_count, saved_verses_count = loader.fetch_and_save_quran()
 

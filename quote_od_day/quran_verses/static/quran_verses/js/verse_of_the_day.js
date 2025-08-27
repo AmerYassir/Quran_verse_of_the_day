@@ -1,7 +1,18 @@
 document.addEventListener('DOMContentLoaded', function() {
     const randomVerseBtn = document.getElementById('random-verse-btn');
+    const translateBtn = document.getElementById('translate-btn');
     const verseCard = document.querySelector('.verse-card');
     
+
+    translateBtn.addEventListener('click', function() {
+        // Set URL parameter to indicate translation is needed
+        console.log('Translate button clicked');
+        const url = new URL(window.location.href);
+        url.searchParams.set('translate', 'true');
+        window.location.href = url.toString();
+        // Send signal to translate verse to English
+        localStorage.setItem('translateToEnglish', 'true');        
+    });
     // Add loading animation
     randomVerseBtn.addEventListener('click', function() {
         // Add loading state
