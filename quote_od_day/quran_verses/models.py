@@ -54,3 +54,36 @@ class QuranVerse(models.Model):
         unique_together = ('surah_number', 'ayah_number')
 
 
+class Translation(models.Model):
+    LANGUAGE_CHOICES = [
+        ('en', 'English'),
+        ('ur', 'Urdu'),
+        ('fr', 'French'),
+        ('es', 'Spanish'),
+        ('id', 'Indonesian'),
+        ('tr', 'Turkish'),
+        # Add more as needed
+    ]
+
+    TRANSLATOR_CHOICES = [
+        ('sahih_international', 'Sahih International'),
+        ('yusuf_ali', 'Abdullah Yusuf Ali'),
+        ('pickthall', 'Marmaduke Pickthall'),
+        ('jawadi', 'Sayyid Ja\'far Subhani'),
+        ('hamidullah', 'Muhammad Hamidullah'),
+        # Add more translators
+    ]
+
+    verse = models.ForeignKey(QuranVerse, on_delete=models.CASCADE, related_name='translations')
+    language = models.CharField(max_length=10, choices=LANGUAGE_CHOICES)
+    translator = models.CharField(max_length=50, choices=TRANSLATOR_CHOICES)
+    text = models.TextField()
+
+    class Meta:
+        # Prevent duplicate translations for same verse+language+translator
+        unique_together = ('verse', 'language', 'translator')
+        verbose_name = "Translation"
+        verbose_name_plural = "Translations"
+
+    def __str__(self):
+        return f"{self.get_language_display()} ({self.get_translator_display()}) - {self.verse}"
