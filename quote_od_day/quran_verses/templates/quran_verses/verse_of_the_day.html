@@ -32,6 +32,11 @@
                     <div class="arabic-verse">
                         {{ verse_text_arabic }}
                     </div>
+                    <label for="language-dropdown">Select Language:</label>
+                    <select id="language-dropdown" onchange="updateLanguage()">
+                        <option value="en">English</option>
+                        <option value="es">Spanish</option>
+                    </select>
                     <button id="translate-btn" class="btn-primary">
                         <span class="btn-icon">📚</span>
                         translate Verse
@@ -65,7 +70,7 @@
     </div>
 
     <!-- JavaScript will be embedded here but separated in structure -->
-    <script src="{{ request.scheme }}://{{ request.get_host }}{% static 'quran_verses/js/verse_of_the_day.js' %}"></script>
+    <script src="{% static 'quran_verses/js/verse_of_the_day.js' %}"></script>
 
 </body>
 </html>

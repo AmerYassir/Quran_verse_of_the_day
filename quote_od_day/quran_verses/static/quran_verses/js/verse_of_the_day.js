@@ -1,3 +1,13 @@
+function updateLanguage() {
+    const languageDropdown = document.getElementById('language-dropdown');
+    const selectedLanguage = languageDropdown.value;
+    const url = new URL(window.location.href);
+    const currentPath = url.pathname.split('/');
+    currentPath[currentPath.length - 3] = selectedLanguage;
+    url.pathname = currentPath.join('/');
+    window.location.href = url.toString();
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     const randomVerseBtn = document.getElementById('random-verse-btn');
     const translateBtn = document.getElementById('translate-btn');
@@ -6,6 +16,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const verseCard = document.querySelector('.verse-card');
     
     // Event listeners for buttons
+    
     nextBtn.addEventListener('click', function() {
         const url = new URL(window.location.href);
         const currentPath = url.pathname.split('/');
