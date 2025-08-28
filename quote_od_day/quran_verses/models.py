@@ -64,7 +64,16 @@ class Translation(models.Model):
         ('tr', 'Turkish'),
         # Add more as needed
     ]
-
+    
+    LANGUAGE_CHOICES_MAPPING = {
+            'en': 'English',
+            'ur': 'Urdu',
+            'fr':'French',
+            'es': 'Spanish',
+            'id': 'Indonesian',
+            'tr': 'Turkish',
+            # Add more as needed
+        }
     TRANSLATOR_CHOICES = [
         ('sahih_international', 'Sahih International'),
         ('yusuf_ali', 'Abdullah Yusuf Ali'),

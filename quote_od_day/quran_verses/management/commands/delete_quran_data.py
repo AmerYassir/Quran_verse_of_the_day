@@ -1,6 +1,6 @@
 from django.core.management.base import BaseCommand
 from django.db import transaction
-from quran_verses.models import QuranVerse,Surah
+from quran_verses.models import QuranVerse,Surah,Translation
 
 class Command(BaseCommand):
     help = 'Safely delete all objects from MyModel'
@@ -21,6 +21,8 @@ class Command(BaseCommand):
         with transaction.atomic():
             surah_count, _ = Surah.objects.all().delete()
             verses_count, _ = QuranVerse.objects.all().delete()
+            translation_count, _ = Translation.objects.all().delete()
         
         self.stdout.write(self.style.SUCCESS(f'Deleted {surah_count} surah objects'))
         self.stdout.write(self.style.SUCCESS(f'Deleted {verses_count} verse objects'))
+        self.stdout.write(self.style.SUCCESS(f'Deleted {translation_count} translated verse objects'))

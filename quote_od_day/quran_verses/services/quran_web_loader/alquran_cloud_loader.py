@@ -18,7 +18,7 @@ class AlQuranWebLoader(QuranWebLoaderBase):
             'revelation_type': surah['revelationType'],
             'ayah_count': len(surah['ayahs'])
         }
-        print(f"parsed surah {parsed_surah }")
+        # print(f"parsed surah {parsed_surah }")
         return parsed_surah
     
     def _parse_verse(self, verse,surah_number):
@@ -50,3 +50,5 @@ class AlQuranWebLoader(QuranWebLoaderBase):
             for verse in surah.get('ayahs', []):
                 parsed_verses.append(self._parse_verse(verse,surah_number=surah['number']))
         return parsed_surahs,parsed_verses
+    
+

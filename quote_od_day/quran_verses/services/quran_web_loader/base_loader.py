@@ -1,6 +1,6 @@
 from abc import abstractmethod
 import json
-from quran_verses.models import QuranVerse
+from quran_verses.models import QuranVerse,Translation
 import requests
 import os
 from django.conf import settings
@@ -11,10 +11,12 @@ class QuranWebLoaderBase:
     Base abstract Class to load Quran verses from a web source.
     """
 
-    def __init__(self, baseurl=settings.QURAN_API_BASE_URL,endpoint="surah"):
+    def __init__(self, baseurl=settings.QURAN_API_BASE_URL,endpoint="surah",lang="ar",translator=None):
         """
         Initialize the QuranWebLoader with a URL.
         """
+        self.translator = translator
+        self.lang = lang
         self.baseurl = baseurl
         self.endpoint = endpoint
 
@@ -28,7 +30,10 @@ class QuranWebLoaderBase:
             response = requests.get(url)
             response.raise_for_status()
             parsed_response = response.json()  # Assuming the response is in JSON format
-
+            #for fast testing
+            # with open('/home/amer_abdaljalil/qoute_pro/quran.json', 'r') as file:
+            #     parsed_response = json.load(file)
+            
             if 'data' in parsed_response:
                 return parsed_response['data']
             
@@ -126,3 +131,21 @@ class QuranWebLoaderBase:
         if not verses_count :
             raise Exception('error while saving verses')
         return surahs_count, verses_count
+    
+    def add_translation(self):
+        parsed_surahs,parsed_verses = self._parse_quran()
+        print(Translation.LANGUAGE_CHOICES_MAPPING[self.lang])
+        translation_objects=[
+            Translation(
+                verse_id=QuranVerse.objects.get(general_ayah_number=verse['general_ayah_number']).id,
+                language=Translation.LANGUAGE_CHOICES_MAPPING[self.lang],
+                text=verse.get('text',''),
+                translator=self.translator if self.translator else None
+            ) for verse in parsed_verses
+        ]
+        try:
+            created_verses = Translation.objects.bulk_create(translation_objects)
+            return len(created_verses)  # Return the number of created verses
+        except Exception as e:
+            print(f"Error saving verses: {e}")
+            return None
