@@ -29,6 +29,18 @@ class QuranVersesService:
         """
         ayah= QuranVerse.objects.filter(surah_number=surah_number, ayah_number=ayah_number).first()
     
+    @staticmethod
+    def get_verse_by_number(ayah_number, lang='ar'):
+        """
+        Retrieve a specific Quran verse by its number.
+        """
+        ayah_number %= 6235
+        if ayah_number == 0:
+            ayah_number = 6235
+        print(f"Fetching verse number: {ayah_number} in language: {lang}")
+        ayah= QuranVerse.objects.filter(general_ayah_number=ayah_number).first()
+        return ayah
+
     def get_verses_by_surah(self, surah_number):
         """
         Retrieve all verses from a specific Surah.
@@ -42,9 +54,9 @@ class QuranVersesService:
         pass
 
     @staticmethod
-    def get_random_verse():
+    def get_random_verse_index():
         """
         Retrieve a random Quran verse.
         """
-        return QuranVerse.select_random_verse()
+        return QuranVerse.select_random_verse(just_index=True)
         

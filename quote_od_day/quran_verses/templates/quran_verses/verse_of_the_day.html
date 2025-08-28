@@ -1,10 +1,11 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Verse of the Day - Quran</title>
-    <link rel="stylesheet" href="../../static/quran_verses/css/verse_of_the_day.css">
+    <link rel="stylesheet" href="{{ request.scheme }}://{{ request.get_host }}{% static 'quran_verses/css/verse_of_the_day.css' %}">
 
 </head>
 <body>
@@ -17,8 +18,14 @@
         <main class="verse-container">
             <div class="verse-card">
                 <div class="verse-meta">
+                    <button id="previous-btn" class="btn-primary">
+                        previous
+                    </button>
                     <span class="surah-name">{{ surah_name }}</span>
                     <span class="ayah-number">Ayah {{ verse_number }}</span>
+                    <button id="next-btn" class="btn-primary">
+                        next
+                    </button>
                 </div>
                 
                 <div class="verse-content">
@@ -47,18 +54,18 @@
             <div class="actions">
                 <button id="random-verse-btn" class="btn-primary">
                     <span class="btn-icon">🔄</span>
-                    Get Another Verse
+                    Get a Random Verse
                 </button>
             </div>
         </main>
 
         <footer>
-            <p>© 2023 Quran Verse of the Day • Made with ❤️</p>
+            <p>© 2025 Quran Verse of the Day • Made with ❤️</p>
         </footer>
     </div>
 
     <!-- JavaScript will be embedded here but separated in structure -->
-    <script src="../../static/quran_verses/js/verse_of_the_day.js"></script>
+    <script src="{{ request.scheme }}://{{ request.get_host }}{% static 'quran_verses/js/verse_of_the_day.js' %}"></script>
 
 </body>
 </html>

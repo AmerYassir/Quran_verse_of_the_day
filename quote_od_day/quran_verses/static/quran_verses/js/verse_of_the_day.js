@@ -1,8 +1,31 @@
 document.addEventListener('DOMContentLoaded', function() {
     const randomVerseBtn = document.getElementById('random-verse-btn');
     const translateBtn = document.getElementById('translate-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const previousBtn = document.getElementById('previous-btn');
     const verseCard = document.querySelector('.verse-card');
     
+    // Event listeners for buttons
+    nextBtn.addEventListener('click', function() {
+        const url = new URL(window.location.href);
+        const currentPath = url.pathname.split('/');
+        const currentNum = parseInt(currentPath[currentPath.length - 2]);
+        const nextNum = currentNum + 1;
+        console.log('Next verse number:', nextNum);
+        currentPath[currentPath.length - 2] = nextNum;
+        url.pathname = currentPath.join('/');
+        window.location.href = url.toString();
+    });
+
+    previousBtn.addEventListener('click', function() {
+        const url = new URL(window.location.href);
+        const currentPath = url.pathname.split('/');
+        const currentNum = parseInt(currentPath[currentPath.length - 2]);
+        const previousNum = currentNum - 1 // Prevent going below 1
+        currentPath[currentPath.length - 2] = previousNum;
+        url.pathname = currentPath.join('/');
+        window.location.href = url.toString();
+    });
 
     translateBtn.addEventListener('click', function() {
         // Set URL parameter to indicate translation is needed
@@ -26,7 +49,11 @@ document.addEventListener('DOMContentLoaded', function() {
         // Simulate loading (in real app, this would be a fetch request)
         setTimeout(() => {
             // Reload the page to get a new random verse
-            window.location.reload();
+            const url = new URL(window.location.href);
+        const currentPath = url.pathname.split('/');
+        currentPath[currentPath.length - 2] = 'random';
+        url.pathname = currentPath.join('/');
+        window.location.href = url.toString();
         }, 1000);
     });
     

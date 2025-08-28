@@ -28,7 +28,7 @@ class QuranVerse(models.Model):
     )
 
     @staticmethod
-    def select_random_verse():
+    def select_random_verse(just_index=False):
         """
         Select a random quote from the database.
         """
@@ -40,6 +40,8 @@ class QuranVerse(models.Model):
         
         random_index = random.randint(0, count - 1)
         # Get that random quote
+        if just_index:
+            return random_index
         random_verse = QuranVerse.objects.all()[random_index]
         # Send the data as JSON
         return random_verse
